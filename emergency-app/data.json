@@ -1,0 +1,216 @@
+{
+  "firstAid": [
+    {
+      "id": "cuts",
+      "title": "Cuts",
+      "icon": "🩹",
+      "color": "#e74c3c",
+      "steps": [
+        "Wash your hands before touching the cut.",
+        "Rinse the cut under clean running water for a few minutes.",
+        "Gently clean around the wound with mild soap (avoid getting soap inside the cut).",
+        "Apply gentle pressure with a clean cloth to stop bleeding.",
+        "Apply an antibiotic ointment if available.",
+        "Cover the cut with a sterile bandage.",
+        "Change the bandage daily or whenever it gets wet or dirty.",
+        "Watch for signs of infection: redness, swelling, warmth, or pus."
+      ],
+      "warning": "Seek medical help if the cut is deep, won't stop bleeding, or shows signs of infection."
+    },
+    {
+      "id": "burns",
+      "title": "Burns",
+      "icon": "🔥",
+      "color": "#e67e22",
+      "steps": [
+        "Remove the person from the source of heat immediately.",
+        "Cool the burn under cool (not ice cold) running water for at least 10 minutes.",
+        "Do NOT use ice, butter, or toothpaste — these can make it worse.",
+        "Remove jewellery or clothing near the burn (unless stuck to skin).",
+        "Cover the burn loosely with a clean, dry bandage or cloth.",
+        "Do NOT pop any blisters that form.",
+        "Take pain relief (like paracetamol) if needed.",
+        "Keep the person warm to prevent shock."
+      ],
+      "warning": "Call emergency services for large burns, burns on face/hands/genitals, or if the skin looks white/charred."
+    },
+    {
+      "id": "fainting",
+      "title": "Fainting",
+      "icon": "😵",
+      "color": "#9b59b6",
+      "steps": [
+        "Help the person lie down on their back if possible.",
+        "Elevate their legs about 12 inches (30 cm) above the heart level.",
+        "Loosen any tight clothing around the neck or waist.",
+        "Make sure the person gets fresh air — open windows if indoors.",
+        "Check if the person is breathing normally.",
+        "Do NOT give food or water until they are fully awake.",
+        "Stay with the person and monitor their condition.",
+        "Once recovered, help them sit up slowly to avoid dizziness."
+      ],
+      "warning": "Call an ambulance if the person doesn't regain consciousness within 1–2 minutes."
+    },
+    {
+      "id": "bleeding",
+      "title": "Bleeding",
+      "icon": "🩸",
+      "color": "#c0392b",
+      "steps": [
+        "Put on gloves or use a barrier (plastic bag) if available.",
+        "Apply firm, constant pressure on the wound using a clean cloth.",
+        "If possible, elevate the injured area above the level of the heart.",
+        "Do NOT remove the cloth — if soaked, add more on top.",
+        "Hold pressure for at least 10–15 minutes without peeking.",
+        "Once bleeding slows, secure the bandage with tape or cloth strips.",
+        "Keep the person calm and still.",
+        "Watch for signs of shock: pale skin, rapid breathing, confusion."
+      ],
+      "warning": "Call emergency services immediately for severe or uncontrolled bleeding."
+    },
+    {
+      "id": "choking",
+      "title": "Choking",
+      "icon": "🫁",
+      "color": "#16a085",
+      "steps": [
+        "Ask the person 'Are you choking?' — if they can speak or cough, encourage them to keep coughing.",
+        "If they CANNOT cough, speak, or breathe, call emergency services immediately.",
+        "Stand behind the person and lean them slightly forward.",
+        "Give 5 firm back blows between the shoulder blades with the heel of your hand.",
+        "If back blows don't work, perform 5 abdominal thrusts (Heimlich maneuver).",
+        "Place one fist above the navel and below the chest, grab it with your other hand.",
+        "Pull sharply inward and upward 5 times.",
+        "Alternate between 5 back blows and 5 abdominal thrusts until the object is dislodged or emergency help arrives."
+      ],
+      "warning": "For infants under 1 year, use back blows and chest thrusts only — NOT abdominal thrusts. Always seek medical attention after a choking incident."
+    },
+    {
+      "id": "fractures",
+      "title": "Fractures",
+      "icon": "🦴",
+      "color": "#2980b9",
+      "steps": [
+        "Keep the person still and calm.",
+        "Do NOT try to straighten the injured limb.",
+        "Immobilize the area above and below the suspected fracture with a splint.",
+        "You can make a splint using a board, sticks, or rolled-up newspaper padded with cloth.",
+        "Apply an ice pack wrapped in cloth to reduce swelling.",
+        "Elevate the injured limb if possible.",
+        "Watch for signs of shock and keep the person warm.",
+        "Get medical help as soon as possible."
+      ],
+      "warning": "Call emergency services immediately if the bone is visible or if you suspect a neck/spine fracture — do NOT move the person."
+    }
+  ],
+
+  "contacts": [
+    { "name": "Ambulance",   "number": "108", "icon": "🚑", "color": "#e74c3c", "desc": "Medical emergency" },
+    { "name": "Police",      "number": "100", "icon": "🚔", "color": "#2c3e50", "desc": "Law enforcement" },
+    { "name": "Fire Brigade","number": "101", "icon": "🚒", "color": "#e67e22", "desc": "Fire emergency" },
+    { "name": "Disaster",    "number": "108", "icon": "🆘", "color": "#8e44ad", "desc": "National disaster helpline" },
+    { "name": "Women Helpline","number":"1091","icon": "👩", "color": "#c0392b", "desc": "Women in distress" },
+    { "name": "Child Helpline","number":"1098","icon": "👶", "color": "#27ae60", "desc": "Child emergency" }
+  ],
+
+  "safetyTips": [
+    {
+      "id": "flood",
+      "title": "Flood Safety",
+      "icon": "🌊",
+      "color": "#2980b9",
+      "tips": [
+        "Move to higher ground immediately when flooding starts.",
+        "Never walk, swim, or drive through flood water.",
+        "6 inches of moving water can knock you down — stay out of it.",
+        "Keep emergency supplies in a waterproof bag.",
+        "Turn off utilities at the main switches if instructed.",
+        "Disconnect electrical appliances but do NOT touch them if you're wet.",
+        "Avoid contact with floodwater — it may be contaminated.",
+        "Follow evacuation orders from local authorities.",
+        "After the flood, document damage with photos before cleaning up.",
+        "Watch out for weakened roads and bridges."
+      ]
+    },
+    {
+      "id": "fire",
+      "title": "Fire Safety",
+      "icon": "🔥",
+      "color": "#e74c3c",
+      "tips": [
+        "Get out immediately — do NOT stop to gather belongings.",
+        "Crawl low under smoke to avoid inhaling fumes.",
+        "Before opening a door, feel it with the back of your hand — if hot, do not open.",
+        "Close doors behind you to slow the spread of fire.",
+        "Use stairs — NEVER use elevators during a fire.",
+        "Meet at your designated family meeting point outside.",
+        "Call the fire brigade (101) only once you are safely outside.",
+        "If your clothes catch fire: Stop, Drop, and Roll.",
+        "Do NOT re-enter a burning building for any reason.",
+        "Install smoke alarms and test them monthly."
+      ]
+    },
+    {
+      "id": "earthquake",
+      "title": "Earthquake Safety",
+      "icon": "🌍",
+      "color": "#8e44ad",
+      "tips": [
+        "DROP to your hands and knees immediately.",
+        "COVER your head and neck under a sturdy table or desk.",
+        "HOLD ON until the shaking stops.",
+        "Stay away from windows, heavy furniture, and exterior walls.",
+        "If outdoors, move away from buildings, streetlights, and utility wires.",
+        "If driving, pull over safely away from buildings and bridges.",
+        "After shaking stops, check for injuries and hazards.",
+        "Expect aftershocks — stay alert.",
+        "Do NOT use open flames — there may be gas leaks.",
+        "Listen to official instructions on the radio or phone alerts."
+      ]
+    },
+    {
+      "id": "storm",
+      "title": "Storm Safety",
+      "icon": "⛈️",
+      "color": "#16a085",
+      "tips": [
+        "Stay indoors and away from windows during a storm.",
+        "Unplug electronic devices before the storm hits.",
+        "Do NOT use a corded phone during lightning.",
+        "If outdoors, seek shelter in a sturdy building.",
+        "Avoid tall trees, hilltops, and open fields during lightning.",
+        "If caught in the open, crouch low with feet together — do not lie flat.",
+        "Avoid contact with metal objects outdoors.",
+        "Stay away from flooded roads or low-lying areas.",
+        "Keep emergency food, water, and flashlights ready.",
+        "Monitor weather alerts from local authorities."
+      ]
+    }
+  ],
+
+  "assistant": {
+    "keywords": {
+      "cut":        { "response": "🩹 For a cut: Rinse with water, apply pressure to stop bleeding, then cover with a clean bandage. Seek help if the cut is deep or won't stop bleeding." },
+      "bleeding":   { "response": "🩸 For bleeding: Apply firm pressure with a clean cloth and elevate the area. Hold pressure for 10–15 minutes. Call 108 if bleeding is severe." },
+      "burn":       { "response": "🔥 For a burn: Cool under running water for 10 minutes. Do NOT use ice or butter. Cover with a clean bandage. Call 108 for serious burns." },
+      "faint":      { "response": "😵 For fainting: Lay the person down, elevate legs above heart level, loosen tight clothing, and ensure fresh air. Call 108 if they don't wake up." },
+      "choke":      { "response": "🫁 For choking: Encourage coughing. If they can't breathe, give 5 back blows between shoulders. Then try 5 abdominal thrusts. Call 108 immediately!" },
+      "fracture":   { "response": "🦴 For a fracture: Do NOT move the broken limb. Immobilize it with a splint. Apply ice wrapped in cloth. Get medical help right away." },
+      "broken":     { "response": "🦴 Possible fracture: Keep the limb still, apply ice (wrapped), and get medical attention. Call 108 if it's a serious injury." },
+      "fire":       { "response": "🔥 Fire emergency! Get everyone out immediately, close doors, and call the Fire Brigade at 101. Don't go back inside for any reason." },
+      "flood":      { "response": "🌊 Flood warning: Move to higher ground now! Avoid walking through floodwater. Call 108 for help. Follow local authority instructions." },
+      "earthquake": { "response": "🌍 Earthquake: DROP, COVER your head, and HOLD ON until shaking stops. Stay away from windows. Expect aftershocks." },
+      "heart":      { "response": "❤️ Possible heart attack: Call 108 immediately! Have the person sit/lie comfortably, loosen clothing. Start CPR if they lose consciousness and stop breathing." },
+      "chest":      { "response": "❤️ Chest pain can be serious! Call 108 right away. Have the person rest and loosen any tight clothing. Do not leave them alone." },
+      "poison":     { "response": "☠️ Suspected poisoning: Call emergency services (108) immediately. Do NOT make the person vomit unless instructed by a professional. Note what was ingested." },
+      "breathe":    { "response": "😮‍💨 Breathing difficulty: Help the person sit upright. Call 108 immediately. Loosen tight clothing and keep them calm until help arrives." },
+      "drowning":   { "response": "💧 Drowning: Call 108 immediately! Get the person out of the water safely. If they're unresponsive, start CPR if you're trained. Keep them warm." },
+      "unconscious":{ "response": "😶 Unconscious person: Check for breathing. Call 108 immediately! Place them in the recovery position (on their side) if breathing. Start CPR if not breathing." },
+      "hello":      { "response": "👋 Hello! I'm your offline Emergency Assistant. Describe your emergency and I'll guide you. Examples: 'I got a cut', 'someone fainted', 'there's a fire'." },
+      "help":       { "response": "🆘 I'm here to help! Tell me your emergency (e.g., 'burn', 'cut', 'choking') and I'll guide you. For life-threatening emergencies, call 108 immediately!" },
+      "hi":         { "response": "👋 Hi there! I'm your Emergency Assistant. Describe your situation and I'll provide first aid guidance. For severe emergencies, always call 108." },
+      "sos":        { "response": "🆘 SOS detected! For immediate help: Ambulance: 108 | Police: 100 | Fire: 101. Tell me your emergency and I'll guide you through it." }
+    },
+    "defaultResponse": "❓ I'm not sure about that emergency. Please describe it differently (e.g., 'cut', 'burn', 'choking'). For life-threatening emergencies, call 108 immediately!"
+  }
+}

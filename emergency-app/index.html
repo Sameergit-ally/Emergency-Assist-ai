@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ============================================================
+       index.html — Emergency Assistance App
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Offline emergency assistance: first aid, contacts, safety tips and an offline assistant." />
+  <title>Emergency Assist — Offline App</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#e74c3c" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="app-header">
+    <div class="header-top">
+      <span class="header-icon">🚨</span>
+      <h1>Emergency Assist</h1>
+    </div>
+    <p class="header-subtitle">Your offline emergency companion • Always ready</p>
+    <div>
+      <span class="offline-badge" id="offlineBadge">Offline Ready</span>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       NAVIGATION TABS
+  ============================================================ -->
+  <nav class="nav-tabs" role="tablist" aria-label="App sections">
+    <button class="tab-btn active" onclick="showTab('firstaid')" data-tab="firstaid" role="tab">
+      <span class="tab-icon">🩹</span> First Aid
+    </button>
+    <button class="tab-btn" onclick="showTab('contacts')" data-tab="contacts" role="tab">
+      <span class="tab-icon">📞</span> Contacts
+    </button>
+    <button class="tab-btn" onclick="showTab('assistant')" data-tab="assistant" role="tab">
+      <span class="tab-icon">👩‍⚕️</span> Nurse AI
+    </button>
+    <button class="tab-btn" onclick="showTab('safety')" data-tab="safety" role="tab">
+      <span class="tab-icon">🛡️</span> Safety Tips
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main>
+
+    <!-- ======================================================
+         TAB 1: FIRST AID — Improved UI/UX
+    ====================================================== -->
+    <section id="tab-firstaid" class="tab-content active" role="tabpanel">
+      <div class="firstaid-header-row">
+        <div>
+          <h2 class="section-title">🩹 First Aid Guide</h2>
+          <p class="section-desc">Select an emergency to see step-by-step instructions.</p>
+        </div>
+        <!-- Search bar -->
+        <div class="aid-search-wrap">
+          <span class="aid-search-icon">🔍</span>
+          <input type="text" id="aidSearch" class="aid-search-input" placeholder="Search emergency…"
+            oninput="filterAid()" />
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <!-- Rich card grid -->
+      <div class="first-aid-grid" id="firstAidGrid">
+        <!-- Cards added by JavaScript -->
+      </div>
+
+      <!-- No results -->
+      <div class="aid-no-results" id="aidNoResults" style="display:none">
+        <span>🔎</span>
+        <p>No results for "<span id="aidSearchTerm"></span>"</p>
+      </div>
+
+      <!-- Detail card -->
+      <div class="aid-detail" id="aidDetail"></div>
+    </section>
+
+    <!-- ======================================================
+         TAB 2: EMERGENCY CONTACTS
+    ====================================================== -->
+    <section id="tab-contacts" class="tab-content" role="tabpanel">
+      <h2 class="section-title">📞 Emergency Contacts</h2>
+      <p class="section-desc">Tap the call button to dial directly. Numbers are saved offline.</p>
+      <div class="divider"></div>
+
+      <div class="quick-calls">
+        <h3>⚡ Quick Call</h3>
+        <div class="quick-call-row" id="quickCallRow"></div>
+      </div>
+
+      <div class="contacts-grid" id="contactsGrid"></div>
+    </section>
+
+    <!-- ======================================================
+         TAB 3: NURSE AI ASSISTANT
+    ====================================================== -->
+    <section id="tab-assistant" class="tab-content" role="tabpanel">
+      <h2 class="section-title">👩‍⚕️ Nurse AI Assistant</h2>
+      <p class="section-desc">Your personal nurse AI — describe your emergency and get instant guidance. Works offline.
+      </p>
+      <div class="divider"></div>
+
+      <div class="nurse-chat-layout">
+
+        <!-- Nurse character panel -->
+        <div class="nurse-panel">
+          <div class="nurse-glow-ring"></div>
+          <img src="nurse.svg" alt="Nurse AI Character" class="nurse-illustration" id="nurseIllustration" />
+          <div class="nurse-name-tag">
+            <span class="nurse-name-tag-cross">✚</span>
+            <span>Nurse AI</span>
+          </div>
+          <div class="nurse-pulse-bar">
+            <svg viewBox="0 0 200 40" preserveAspectRatio="none">
+              <polyline class="pulse-line" points="0,20 30,20 40,5 50,35 60,10 70,30 80,20 200,20" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Chat container -->
+        <div class="assistant-container">
+          <div class="assistant-header">
+            <div class="assistant-avatar nurse-avatar">
+              <img src="nurse.svg" alt="Nurse" />
+            </div>
+            <div class="assistant-info">
+              <h3>Nurse AI</h3>
+              <p class="assistant-status">Ready to help • Offline</p>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <div class="quick-suggestions" id="quickSuggestions">
+            <button class="suggestion-chip" onclick="sendSuggestion('I got a cut')">🩹 Cut</button>
+            <button class="suggestion-chip" onclick="sendSuggestion('I got burned')">🔥 Burn</button>
+            <button class="suggestion-chip" onclick="sendSuggestion('someone fainted')">😵 Faint</button>
+            <button class="suggestion-chip" onclick="sendSuggestion('severe bleeding')">🩸 Bleeding</button>
+            <button class="suggestion-chip" onclick="sendSuggestion('someone is choking')">🫁 Choking</button>
+            <button class="suggestion-chip" onclick="sendSuggestion('possible fracture')">🦴 Fracture</button>
+          </div>
+
+          <div class="chat-input-wrap">
+            <input type="text" id="chatInput" placeholder="Tell Nurse AI your emergency…" autocomplete="off"
+              maxlength="200" aria-label="Type your emergency" />
+            <button id="sendBtn" onclick="sendMessage()" aria-label="Send message">➤</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         TAB 4: SAFETY TIPS
+    ====================================================== -->
+    <section id="tab-safety" class="tab-content" role="tabpanel">
+      <h2 class="section-title">🛡️ Safety Tips</h2>
+      <p class="section-desc">Click on a scenario to expand safety instructions. Fully available offline.</p>
+      <div class="divider"></div>
+
+      <div class="safety-grid" id="safetyGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <p>🚨 <span>Emergency Assist</span> • Works 100% Offline • Stay Safe</p>
+    <p style="margin-top:6px">For life-threatening emergencies, always call <span>108</span> immediately</p>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============================================================
+       SETTINGS FAB — Fixed bottom-left
+  ============================================================ -->
+  <button class="settings-fab" id="settingsFab" onclick="openSettings()" aria-label="Open settings">
+    <span class="settings-fab-icon">⚙️</span>
+    <span class="settings-fab-label">Settings</span>
+  </button>
+
+  <!-- ============================================================
+       SETTINGS PANEL (slide-in drawer)
+  ============================================================ -->
+  <div class="settings-overlay" id="settingsOverlay" onclick="closeSettings()"></div>
+
+  <aside class="settings-panel" id="settingsPanel" role="dialog" aria-label="Settings">
+
+    <!-- Panel header -->
+    <div class="sp-header">
+      <div class="sp-header-left">
+        <div class="sp-header-icon">⚙️</div>
+        <div>
+          <div class="sp-title">Settings</div>
+          <div class="sp-subtitle">Personalise your app</div>
+        </div>
+      </div>
+      <button class="sp-close" onclick="closeSettings()" aria-label="Close settings">✕</button>
+    </div>
+
+    <!-- ── Profile Section ── -->
+    <div class="sp-section">
+      <div class="sp-section-label">👤 Profile</div>
+      <div class="sp-avatar-row">
+        <div class="sp-avatar" id="spAvatar">👤</div>
+        <div class="sp-avatar-info">
+          <span id="spAvatarName">Your Name</span>
+          <span class="sp-avatar-hint">Tap to change avatar</span>
+        </div>
+      </div>
+      <div class="sp-field-group">
+        <div class="sp-field">
+          <label class="sp-label" for="spName">Full Name</label>
+          <input class="sp-input" id="spName" type="text" placeholder="Enter your name" />
+        </div>
+        <div class="sp-field">
+          <label class="sp-label" for="spEmail">Email Address</label>
+          <input class="sp-input" id="spEmail" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="sp-field">
+          <label class="sp-label" for="spPhone">Phone Number</label>
+          <input class="sp-input" id="spPhone" type="tel" placeholder="+91 00000 00000" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Emergency Contact ── -->
+    <div class="sp-section">
+      <div class="sp-section-label">🚨 Emergency Contact</div>
+      <div class="sp-field-group">
+        <div class="sp-field">
+          <label class="sp-label" for="spEcName">Contact Name</label>
+          <input class="sp-input" id="spEcName" type="text" placeholder="e.g., Mom, Dad" />
+        </div>
+        <div class="sp-field">
+          <label class="sp-label" for="spEcPhone">Contact Number</label>
+          <input class="sp-input" id="spEcPhone" type="tel" placeholder="+91 00000 00000" />
+        </div>
+        <div class="sp-field">
+          <label class="sp-label" for="spBloodGroup">Blood Group</label>
+          <select class="sp-input sp-select" id="spBloodGroup">
+            <option value="">Select blood group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+          </select>
+        </div>
+        <div class="sp-field">
+          <label class="sp-label" for="spMedical">Known Allergies / Conditions</label>
+          <textarea class="sp-input sp-textarea" id="spMedical" placeholder="e.g., Penicillin allergy, Diabetic…"
+            rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── App Preferences ── -->
+    <div class="sp-section">
+      <div class="sp-section-label">🎨 Preferences</div>
+      <div class="sp-toggle-row">
+        <div class="sp-toggle-info">
+          <div class="sp-toggle-title">Vibration on alerts</div>
+          <div class="sp-toggle-desc">Vibrate device when emergency alert fires</div>
+        </div>
+        <label class="sp-toggle">
+          <input type="checkbox" id="spVibration" checked />
+          <span class="sp-toggle-track"></span>
+        </label>
+      </div>
+      <div class="sp-toggle-row">
+        <div class="sp-toggle-info">
+          <div class="sp-toggle-title">Sound notifications</div>
+          <div class="sp-toggle-desc">Play alert sound on critical warnings</div>
+        </div>
+        <label class="sp-toggle">
+          <input type="checkbox" id="spSound" checked />
+          <span class="sp-toggle-track"></span>
+        </label>
+      </div>
+      <div class="sp-toggle-row">
+        <div class="sp-toggle-info">
+          <div class="sp-toggle-title">Nurse AI auto-greeting</div>
+          <div class="sp-toggle-desc">Show welcome message on assistant open</div>
+        </div>
+        <label class="sp-toggle">
+          <input type="checkbox" id="spAutoGreet" checked />
+          <span class="sp-toggle-track"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ── Help & Support ── -->
+    <div class="sp-section">
+      <div class="sp-section-label">❓ Help & Support</div>
+      <div class="sp-faq">
+        <div class="sp-faq-item" onclick="toggleFaq(this)">
+          <div class="sp-faq-q">How does offline mode work? <span class="sp-faq-arrow">›</span></div>
+          <div class="sp-faq-a">The app uses a Service Worker to cache all data locally. Once loaded, it works without
+            any internet connection.</div>
+        </div>
+        <div class="sp-faq-item" onclick="toggleFaq(this)">
+          <div class="sp-faq-q">Can I add custom emergency contacts? <span class="sp-faq-arrow">›</span></div>
+          <div class="sp-faq-a">Currently contacts are pre-loaded. Custom contacts feature is coming in the next update.
+          </div>
+        </div>
+        <div class="sp-faq-item" onclick="toggleFaq(this)">
+          <div class="sp-faq-q">Is my data stored online? <span class="sp-faq-arrow">›</span></div>
+          <div class="sp-faq-a">No. All your profile data and settings are stored only on your device using
+            localStorage. Nothing is sent to any server.</div>
+        </div>
+        <div class="sp-faq-item" onclick="toggleFaq(this)">
+          <div class="sp-faq-q">How accurate is the Nurse AI advice? <span class="sp-faq-arrow">›</span></div>
+          <div class="sp-faq-a">The Nurse AI provides general first-aid guidance. For any life-threatening emergency
+            always call 108 and seek professional medical help.</div>
+        </div>
+      </div>
+      <a class="sp-link-btn" href="mailto:support@emergencyassist.app">
+        📧 Email Support
+      </a>
+    </div>
+
+    <!-- ── About ── -->
+    <div class="sp-section">
+      <div class="sp-section-label">ℹ️ About</div>
+      <div class="sp-about-card">
+        <div class="sp-about-logo">🚨</div>
+        <div class="sp-about-name">Emergency Assist</div>
+        <div class="sp-about-ver">Version 2.0.0 • Offline PWA</div>
+        <div class="sp-about-desc">Built to save lives when internet is unavailable. Open source. Always free.</div>
+      </div>
+    </div>
+
+    <!-- Save button -->
+    <div class="sp-footer">
+      <button class="sp-save-btn" onclick="saveSettings()">💾 Save Settings</button>
+      <button class="sp-danger-btn" onclick="clearSettings()">🗑️ Clear Data</button>
+    </div>
+
+  </aside>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
